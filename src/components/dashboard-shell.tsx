@@ -1,0 +1,85 @@
+"use client"
+
+import { useState } from "react"
+import { Map as MapIcon, List } from "lucide-react"
+import { MapView } from "@/components/map-view"
+import { ProductList } from "@/components/product-list"
+import { products } from "@/lib/products"
+import { cn } from "@/lib/utils"
+import AppHeader from "./app-header"
+export function DashboardShell() {
+  const [selectedId, setSelectedId] = useState<number | null>(null)
+  // Mobile tab: "map" or "list"
+  const [mobileTab, setMobileTab] = useState<"map" | "list">("map")
+
+  return (
+    <div className="flex h-svh flex-col bg-background">
+      <AppHeader />
+
+      {/* Desktop: side-by-side. Mobile: toggle between map and list */}
+      <div className="relative flex flex-1 overflow-hidden">
+        {/* Map — always visible on desktop, conditionally on mobile */}
+        <div
+          className={cn(
+            "flex-1",
+            mobileTab === "map" ? "block" : "hidden lg:block"
+          )}
+        >
+          <MapView
+            products={products}
+            selectedId={selectedId}
+            onSelectProduct={setSelectedId}
+          />
+        </div>
+
+        {/* Product sidebar — always on desktop, conditionally on mobile */}
+        <div
+          className={cn(
+            "w-full border-l border-border bg-card lg:w-[380px] xl:w-[420px]",
+            mobileTab === "list" ? "block" : "hidden lg:block"
+          )}
+        >
+          <ProductList
+            products={products}
+            selectedId={selectedId}
+            onSelectProduct={(id) => {
+              setSelectedId(id)
+              // On mobile, switch to map view when a product is tapped
+              setMobileTab("map")
+            }}
+          />
+        </div>
+      </div>
+
+      {/* Mobile tab bar */}
+      <div className="flex shrink-0 border-t border-border bg-card lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileTab("map")}
+          className={cn(
+            "flex flex-1 flex-col items-center gap-1 py-3 text-xs font-medium transition-colors",
+            mobileTab === "map"
+              ? "text-primary"
+              : "text-muted-foreground"
+          )}
+        >
+          <MapIcon className="size-5" />
+          {"Harta"}
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab("list")}
+          className={cn(
+            "flex flex-1 flex-col items-center gap-1 py-3 text-xs font-medium transition-colors",
+            mobileTab === "list"
+              ? "text-primary"
+              : "text-muted-foreground"
+          )}
+        >
+          <List className="size-5" />
+          {"Produse"}
+        </button>
+      </div>
+    </div>
+  )
+}
