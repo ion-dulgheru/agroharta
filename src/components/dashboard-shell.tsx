@@ -35,7 +35,7 @@ export function DashboardShell() {
         {/* Product sidebar — always on desktop, conditionally on mobile */}
         <div
           className={cn(
-            "w-full border-l border-border bg-card lg:w-[380px] xl:w-[420px]",
+            "w-full border-l border-border bg-card lg:w-[380px] xl:w-[420px] overflow-y-auto",
             mobileTab === "list" ? "block" : "hidden lg:block"
           )}
         >
