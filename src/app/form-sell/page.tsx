@@ -75,12 +75,14 @@ const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
   };
 
   return (
-    <main className="max-w-2xl mx-auto py-10 px-4">
-      <h1 className="text-3xl font-bold mb-2">Adăugare Produs Nou</h1>
+    <div className="bg-[#f3f4f6]"> 
+       <main className="w-full lg:w-[50%] mx-auto py-10 px-4 lg:px-8 ">
+    <h1 className="text-3xl font-bold mb-2">Adăugare Produs Nou</h1>
       <p className="text-gray-500 mb-8">Completează detaliile pentru a publica anunțul.</p>
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Nume */}
+        <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 space-y-5">
         <div>
           <label className="block text-sm font-medium mb-1">Nume produs *</label>
           <input
@@ -169,9 +171,10 @@ const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         </div>
 
        
-
+          </div>
        
-           <div>
+                   <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 space-y-5">
+
   <label className="block text-sm font-medium mb-1">
     Selectează locația pe hartă *
   </label>
@@ -183,7 +186,7 @@ const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
   {form.location && (
     <p className="mt-2 text-sm text-green-600">✓ {form.location}</p>
   )}
-</div>
+
         <div>
   <label className="block text-sm font-medium mb-1">Fotografii Produs</label>
   <div
@@ -229,6 +232,7 @@ const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     )}
     {imageUploading && <p className="mt-2 text-sm text-gray-500">Se încarcă...</p>}
   </div>
+  </div>
   <input
     id="image-upload"
     type="file"
@@ -250,5 +254,6 @@ const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         </button>
       </form>
     </main>
+    </div>
   );
 }

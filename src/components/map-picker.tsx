@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useCallback } from "react"
+import { useEffect, useRef, useCallback,useState } from "react"
 
 declare const L: {
   map: (el: HTMLElement, opts?: Record<string, unknown>) => LeafletMap
@@ -53,7 +53,6 @@ export function MapPicker({ onLocationSelect }: MapPickerProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<LeafletMap | null>(null)
   const markerRef = useRef<LeafletMarker | null>(null)
-
   const initMap = useCallback(() => {
     if (!containerRef.current || mapRef.current) return
     if (typeof L === "undefined") return
