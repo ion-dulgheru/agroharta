@@ -21,9 +21,26 @@ export default function DashboardLayout({
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         crossOrigin="anonymous"
       />
+      {/* eslint-disable-next-line @next/next/no-css-tags */}
+      <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+        crossOrigin="anonymous"
+      />
+      {/* eslint-disable-next-line @next/next/no-css-tags */}
+      <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+        crossOrigin="anonymous"
+      />
       {/* Leaflet JS */}
       <Script
         src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        strategy="beforeInteractive"
+      />
+      {/* MarkerCluster JS — must load after Leaflet */}
+      <Script
+        src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"
         strategy="beforeInteractive"
       />
       {/* Custom marker styles */}

@@ -78,6 +78,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user, trigger, session }: any) {
   if (user) {
     token.id = user.id;
+    token.sub = user.id; // ensure sub matches the DB UUID
     token.role = user.role;
     token.image = user.image;
     token.name = user.name;
@@ -99,7 +100,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
     async session({ session, token }: any) {
       if (session.user && token) {
-        session.user.id = token.sub || token.id;
+        session.user.id = token.id || token.sub;
         session.user.role = token.role;
         session.user.image = token.image;
         session.user.name = token.name;

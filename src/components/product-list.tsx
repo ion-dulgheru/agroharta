@@ -5,7 +5,7 @@ import { useState } from "react"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { ProductCard } from "@/components/product-card"
-import type { Product } from "@/lib/products"
+import {Product} from "@/lib/types"
 
 interface ProductListProps {
   products: Product[]

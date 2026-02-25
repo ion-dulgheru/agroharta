@@ -1,20 +1,27 @@
 "use client"
 
 import { useState } from "react"
-import { Map as MapIcon, List } from "lucide-react"
+import { Map as MapIcon, List, Plus } from "lucide-react"
 import { MapView } from "@/components/map-view"
 import { ProductList } from "@/components/product-list"
-import { products } from "@/lib/products"
+import {Product} from "@/lib/types"
 import { cn } from "@/lib/utils"
 import AppHeader from "./app-header"
-export function DashboardShell() {
+import Link from "next/link"
+
+interface DashboardShellProps {
+  products: Product[]
+}
+
+export function DashboardShell({ products }: DashboardShellProps) {
   const [selectedId, setSelectedId] = useState<number | null>(null)
   // Mobile tab: "map" or "list"
   const [mobileTab, setMobileTab] = useState<"map" | "list">("map")
 
   return (
-    <div className="flex h-svh flex-col bg-background">
-      <AppHeader />
+    <div className="flex flex-1 flex-col overflow-hidden bg-background">
+
+     
 
       {/* Desktop: side-by-side. Mobile: toggle between map and list */}
       <div className="relative flex flex-1 overflow-hidden">
@@ -79,6 +86,13 @@ export function DashboardShell() {
           <List className="size-5" />
           {"Produse"}
         </button>
+        <Link
+  href="/form-sell"
+  className="flex flex-1 flex-col items-center gap-1 py-3 text-xs font-medium text-muted-foreground"
+>
+  <Plus className="size-5" />
+  {"Adauga"}
+</Link>
       </div>
     </div>
   )
