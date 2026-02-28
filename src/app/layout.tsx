@@ -38,7 +38,7 @@ export default function RootLayout({
       >
         <Script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" strategy="afterInteractive" />
 <Script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" strategy="afterInteractive" />
-        <SessionProvider>
+        <SessionProvider refetchOnWindowFocus={true} refetchInterval={0}>
           <div className="flex h-dvh flex-col">
             <AppHeader />
             <main className="flex flex-1 flex-col overflow-y-auto">

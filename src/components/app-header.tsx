@@ -5,6 +5,7 @@ import { Logo } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { useSession, signOut } from "next-auth/react"
 import { usePathname } from "next/navigation"
+import Profile from "./profile-header"
 
 export default function AppHeader(){
    const { data: session, status } = useSession();
@@ -27,26 +28,9 @@ export default function AppHeader(){
           <span>Moldova</span>
         </div>
 
-        {session ? (
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => signOut({ callbackUrl: "/" })}
-            className="gap-2 text-muted-foreground hover:text-foreground"
-          > 
-            <LogOut className="size-4" />
-            <span className="hidden sm:inline">Iesi din cont</span>
-          </Button>
-        ) : ( 
-          <Button variant="ghost" size="sm" asChild
-            className="gap-2 text-muted-foreground hover:text-foreground"
-          > 
-            <Link href="/login">
-              <LogIn className="size-4" />
-              <span className="hidden sm:inline">Intră in cont</span>
-            </Link>
-          </Button>
-        )}
+       
+         <Profile/>
+
       </div>
     </header>
     );

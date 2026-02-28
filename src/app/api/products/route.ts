@@ -1,6 +1,29 @@
 import {prisma} from "@/lib/db"
 import {auth} from "@/auth"
 import {NextResponse} from "next/server"
+export async function GET() {
+  const session = await auth();
+
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: "Neautorizat" }, { status: 401 });
+  }
+
+  try {
+    const products = await prisma.product.findMany({
+      where: {
+        userId: session.user.id,
+      },
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    return NextResponse.json(products);
+  } catch (err) {
+    console.error("Prisma error:", err);
+    return NextResponse.json({ error: "Eroare server" }, { status: 500 });
+  }
+}
 
 export async function POST(req:Request){
   const session =await auth();
