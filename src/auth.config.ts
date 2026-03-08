@@ -19,7 +19,7 @@ export const authConfig = {
 
 async session({ session, token }: { session: any; token: any }) {
     if (session.user && token) {
-        session.user.id = token.sub || token.id;
+        session.user.id = token.id || token.sub;
         session.user.role = token.role;
         session.user.image = token.image;
         session.user.name = token.name;

@@ -7,20 +7,18 @@ import { compareSync } from 'bcrypt-ts-edge';
 declare module 'next-auth' {
   interface User {
     role: string;
+    surname?: string;
   }
   interface Session {
-  user: {
-    id: string;
-    name: string;
-    surname?: string; // lipsă
-    role: string;
-    image?: string | null;
-  };
+    user: {
+      id: string;
+      name: string;
+      surname?: string;
+      role: string;
+      image?: string | null;
+    };
+  }
 }
-}
-
-
-
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig, 
@@ -56,9 +54,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           if (!isPasswordValid) {
             return null;
           }
+
           return {
             id: user.id,
             name: user.name,
+            surname: user.surname, // ✅ adăugat
             image: user.image,
             role: user.role,
           };
@@ -76,33 +76,37 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
     async jwt({ token, user, trigger, session }: any) {
-  if (user) {
-    token.id = user.id;
-    token.role = user.role;
-    token.image = user.image;
-    token.name = user.name;
-  }
+      if (user) {
+        token.id = user.id;
+        token.sub = user.id;
+        token.role = user.role;
+        token.image = user.image;
+        token.name = user.name;
+        token.surname = user.surname; // ✅ adăugat
+      }
 
-  if (trigger === "update" && session) {
-    if (session.user?.name) {
-      token.name = session.user.name;
-    }
-    if (session.user?.image !== undefined) {
-      token.image = session.user.image;
-    }
-  }
-  
- 
+      if (trigger === "update" && session) {
+        if (session.user?.name) {
+          token.name = session.user.name;
+        }
+        if (session.user?.surname !== undefined) {
+          token.surname = session.user.surname; // ✅ adăugat
+        }
+        if (session.user?.image !== undefined) {
+          token.image = session.user.image;
+        }
+      }
 
-  return token;
-},
+      return token;
+    },
 
     async session({ session, token }: any) {
       if (session.user && token) {
-        session.user.id = token.sub || token.id;
+        session.user.id = token.id || token.sub;
         session.user.role = token.role;
         session.user.image = token.image;
         session.user.name = token.name;
+        session.user.surname = token.surname; // ✅ adăugat
       }
       return session;
     },

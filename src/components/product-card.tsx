@@ -5,7 +5,11 @@ import { MapPin, Navigation } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import type { Product } from "@/lib/products"
+import type { Prisma } from "@/generated/prisma/client"
+
+type Product = Prisma.ProductGetPayload<{
+  include: { user: true }
+}>
 
 interface ProductCardProps {
   product: Product
@@ -62,13 +66,13 @@ export function ProductCard({ product, isSelected, onSelect }: ProductCardProps)
             </Badge>
           </div>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {product.seller}
+            {product.user?.name} {product.user?.surname}
           </p>
         </div>
 
         <div className="flex items-end justify-between gap-2">
           <div>
-            <p className="text-sm font-bold text-primary">{product.price}</p>
+            <p className="text-sm font-bold text-primary">{product.price} MDL</p>
             <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
               <MapPin className="size-3" />
               {product.location}
